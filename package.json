@@ -1,0 +1,16 @@
+{
+  "name": "jbmacs",
+  "private": true,
+  "scripts": {
+    "dev": "node scripts/site.mjs --serve",
+    "build": "node scripts/site.mjs",
+    "test": "node scripts/check.mjs"
+  },
+  "dependencies": {
+    "animejs": "^5.1.0"
+  },
+  "devDependencies": {
+    "axe-core": "^4.14.1",
+    "playwright-core": "^1.66.1"
+  }
+}

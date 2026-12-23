@@ -1,0 +1,6 @@
+{
+  "rewrites": [
+    { "source": "/resume.pdf", "destination": "/res.pdf" },
+    { "source": "/(.*)", "destination": "/jbmacs.html" }
+  ]
+}
