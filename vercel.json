@@ -1,6 +1,4 @@
 {
-  "rewrites": [
-    { "source": "/resume.pdf", "destination": "/res.pdf" },
-    { "source": "/(.*)", "destination": "/jbmacs.html" }
-  ]
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist"
 }
