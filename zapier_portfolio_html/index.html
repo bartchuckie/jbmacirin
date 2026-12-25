@@ -12,12 +12,10 @@
   <link rel="stylesheet" href="style.css">
   <script src="script.js" defer></script>
 </head>
-<body id="top">
+<body id="top" class="cases">
   <a class="skip" href="#about">Skip to content</a>
-  <header class="mast wrap">
-    <a class="name" href="../jbmacs.html" aria-label="Jhun Bart Macirin home">
-      <img src="../assets/jb-logo.svg" alt="" width="44" height="31"><span>.</span>
-    </a>
+  <header class="mast">
+    <a class="logo" href="../jbmacs.html" aria-label="Jhun Bart Macirin home"><img src="../assets/jb-logo.svg" alt="" width="30" height="21"></a>
     <nav aria-label="Main">
       <a href="#about">About</a>
       <a href="#projects">Projects</a>
@@ -27,18 +25,16 @@
   </header>
   <main class="wrap">
     <section id="about">
-      <p class="kicker">Virtual assistance</p>
-      <h1>From a form to <em>follow-up.</em></h1>
+      <h1>From a form to follow-up</h1>
       <p class="summary">I built three sample Zapier workflows for inquiries, task requests and onboarding. Each starts with Google Forms and includes a procedure for checking the result.</p>
     </section>
-    <nav id="projects" aria-label="Jump to a project">
+    <nav id="projects" class="jump" aria-label="Jump to a project">
       <a class="link down" href="#client-inquiry">Client inquiries</a>
       <a class="link down" href="#task-request">Task requests</a>
       <a class="link down" href="#client-onboarding">Client onboarding</a>
     </nav>
     <article class="case" id="client-inquiry">
       <div>
-        <span class="number" aria-hidden="true">01</span>
         <h2>Client inquiry automation</h2>
         <p>I connected an inquiry form to Google Sheets so each submission has a row to track. Two Gmail steps send a confirmation to the sender and an alert to the team.</p>
         <details open>
@@ -63,7 +59,6 @@
     </article>
     <article class="case" id="task-request">
       <div>
-        <span class="number" aria-hidden="true">02</span>
         <h2>Task request automation</h2>
         <p>I mapped a task request to a Google Sheets row and a Trello card. The card takes its title and description from the form. Gmail notifies the assignee.</p>
         <details open>
@@ -88,7 +83,6 @@
     </article>
     <article class="case" id="client-onboarding">
       <div>
-        <span class="number" aria-hidden="true">03</span>
         <h2>Client onboarding automation</h2>
         <p>I connected an onboarding form to a tracker, a Google Drive folder and two emails. A new client receives a welcome message and the team gets a notification.</p>
         <details open>
@@ -113,12 +107,12 @@
       </figure>
     </article>
   </main>
-  <footer id="contact">
+  <footer id="contact" class="sheet">
     <div class="wrap">
       <h2>Contact</h2>
-      <a class="email link out" href="mailto:jhunbartm@gmail.com">jhunbartm@gmail.com</a>
+      <a class="button primary email" href="mailto:jhunbartm@gmail.com">jhunbartm@gmail.com</a>
       <div class="footlinks">
-        <a class="link" href="../jbmacs.html#operations">Return to virtual assistance</a>
+        <a class="link" href="../jbmacs.html#operations">Return to automation work</a>
         <a class="link up" href="#top">Back to top</a>
       </div>
     </div>

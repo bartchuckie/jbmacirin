@@ -8,7 +8,7 @@ copyFileSync('node_modules/animejs/LICENSE.md', 'assets/vendor/anime-LICENSE.md'
 
 // Only publish the approved workflow images and public résumé.
 const files = new Set([
-  'jbmacs.html', 'styles.css', 'script.js', 'pic1.jpg', 'pic2.jpg', 'res.pdf',
+  'jbmacs.html', 'styles.css', 'script.js', 'pic1.jpg', 'pic2.jpg', 'Resume.pdf', 'res.pdf',
   ...['index.html', 'style.css', 'script.js', 'images/proj 1.3.png', 'images/proj 2.2.png',
     'images/Proj 3.1.png', 'images/Proj 3.1.1.png'].map(name => 'zapier_portfolio_html/' + name),
   ...readdirSync('assets', { recursive: true, withFileTypes: true })
@@ -27,7 +27,6 @@ export function server(root = '') {
     } catch {
       return res.writeHead(400).end();
     }
-    if (file === 'resume.pdf') file = 'res.pdf';
     if (!files.has(file)) return res.writeHead(404).end();
     const type = types[extname(file).slice(1)] || 'text/plain';
     res.writeHead(200, { 'Content-Type': type }).end(readFileSync(root + file));

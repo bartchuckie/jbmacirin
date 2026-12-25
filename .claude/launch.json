@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "portfolio-video",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["--prefix", "portfolio-video", "run", "dev", "--", "--no-open", "--port", "3123"],
+      "port": 3123
+    }
+  ]
+}

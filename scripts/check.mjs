@@ -45,16 +45,7 @@ async function layout(page) {
 
 async function checkGrid() {
   const page = await visit({ viewport: { width: 1280, height: 800 } });
-  const track = page.locator('.skill-scroll.pinned');
   const grid = page.locator('.mosaic');
-  const goToStep = async index => {
-    await track.evaluate((el, index) => {
-      const start = scrollY + el.getBoundingClientRect().top - document.querySelector('.mast').offsetHeight;
-      const distance = el.offsetHeight - el.firstElementChild.offsetHeight;
-      scrollTo({ top: start + distance * (index - .5) / 6, behavior: 'instant' });
-    }, index);
-    await page.waitForSelector('.mosaic[data-grid="' + index + '"]');
-  };
   const fits = () => grid.evaluate(el => {
     const outer = el.getBoundingClientRect();
     return [...el.children].every(tile => {
@@ -63,49 +54,115 @@ async function checkGrid() {
         && rect.top >= outer.top - 1 && rect.bottom <= outer.bottom + 1;
     });
   });
-  await goToStep(1);
-  // The initial grid is in the HTML. Give the scroll observer its first frame.
-  await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
-  await goToStep(2);
-  await page.waitForSelector('.mosaic.is-animated');
-  for (const index of [3, 4, 5, 6, 2, 1]) await goToStep(index);
-  await page.waitForSelector('.mosaic:not(.is-animated)');
-  assert(await fits(), 'tiles after fast scrolling');
+  // Scrolling steps through all four areas while the stage stays in place.
+  const track = page.locator('.tool-track.pinned');
+  for (const index of [1, 2, 3, 4, 2]) {
+    await track.evaluate((el, index) => {
+      const stage = el.firstElementChild;
+      const start = scrollY + el.getBoundingClientRect().top - parseFloat(stage.style.top);
+      scrollTo({ top: start + (el.offsetHeight - stage.offsetHeight) * (index - .5) / 4, behavior: 'instant' });
+    }, index);
+    await page.waitForSelector(`.mosaic[data-grid="${index}"]`);
+  }
+  // Left alone, it moves on without a button.
+  await page.waitForSelector('.mosaic[data-grid="3"]');
+  await page.waitForSelector('.mosaic[data-grid="4"]');
+  const buttons = page.locator('.groups li button');
+  for (const index of [3, 1, 4, 2]) {
+    await buttons.nth(index - 1).click();
+    await page.waitForSelector(`.mosaic[data-grid="${index}"]`);
+  }
+  await page.waitForTimeout(1600);
+  assert(await fits(), 'tiles after quick changes');
   await page.setViewportSize({ width: 390, height: 844 });
-  await page.waitForSelector('.skill-scroll:not(.pinned)');
-  await page.locator('#skills').evaluate(el => el.scrollIntoView({ behavior: 'instant' }));
-  await page.waitForSelector('.mosaic[data-grid="1"]:not(.is-animated)');
+  await page.waitForTimeout(300);
   assert(await fits(), 'tiles after resizing to phone');
-  await page.locator('.bento details').nth(2).evaluate(el => el.querySelector('summary').click());
-  await page.waitForSelector('.mosaic[data-grid="3"].is-animated');
+  await buttons.nth(0).click();
   await page.emulateMedia({ reducedMotion: 'reduce' });
-  await page.waitForSelector('.mosaic:not(.is-animated)');
+  await page.waitForTimeout(300);
   assert(await fits(), 'tiles after switching to reduced motion');
   await page.close();
 }
 
-try {
-  await checkGrid();
+async function checkRun() {
+  for (const width of [1280, 800, 390]) {
+    const page = await visit({ viewport: { width, height: 800 } });
+    await page.locator('.messages button').nth(2).click();
+    await page.waitForSelector('[data-node=person].now');
+    await page.waitForSelector('.wires:not(:has(.packet))');
+    assert.equal(await page.locator('.node.now').count(), 5);
+    assert.match(await page.locator('.run .sr').textContent(), /calls back/);
+    // Interrupting a run must leave one clean result.
+    await page.locator('#replay').click();
+    await page.locator('.messages button').first().click();
+    await page.waitForSelector('[data-node=draft].now');
+    await page.waitForSelector('.wires:not(:has(.packet))');
+    assert.equal(await page.locator('.wires .trail').count(), 4);
+    assert(await page.locator('[data-node=person].off').count());
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.locator('.messages button').nth(1).click();
+    assert.equal(await page.locator('.node.now').count(), 5);
+    await page.close();
+  }
+}
+
+async function checkHeadline() {
+  const page = await visit({ viewport: { width: 1280, height: 800 } });
+  await page.waitForTimeout(3000);
+  assert(await page.locator('.portrait canvas').evaluate(canvas =>
+    canvas.getContext('2d').getImageData(0, 0, canvas.width, canvas.height).data.some(Boolean)), 'portrait');
+  assert(await page.locator('.figures strong').evaluateAll(figures => figures.every(figure =>
+    figure.textContent === figure.dataset.count + (figure.dataset.suffix || ''))), 'figures finish counting');
+  // Drag, release and tap leave the portrait at rest, with no loop running.
+  const box = await page.locator('.portrait').boundingBox();
+  const face = [box.x + box.width * .57, box.y + box.height * .3];
+  const picture = () => page.locator('.portrait canvas').evaluate(canvas => canvas.toDataURL());
+  const rest = await picture();
+  await page.mouse.move(...face);
+  await page.mouse.down();
+  await page.mouse.move(face[0] + 90, face[1] + 30, { steps: 6 });
+  await page.waitForTimeout(200);
+  assert.notEqual(await picture(), rest, 'dots follow a drag');
+  await page.mouse.up();
+  await page.mouse.move(...face);
+  await page.mouse.down();
+  await page.mouse.up();
+  // The head keeps facing the pointer, so let the pointer leave before comparing.
+  await page.locator('.hero').dispatchEvent('pointerleave');
+  await page.waitForFunction(rest => document.querySelector('.portrait canvas').toDataURL() === rest, rest,
+    { timeout: 15000, polling: 500 });
+  await page.locator('.method ol').scrollIntoViewIfNeeded();
+  // The shapes loop unaided: each one reaches the end of its lane, and starts over.
+  const at = (name, end) => page.waitForFunction(([name, end]) => {
+    const go = Number(getComputedStyle(document.querySelector('.shape.' + name)).getPropertyValue('--go'));
+    return end ? go > .99 : go < .01;
+  }, [name, end], { timeout: 9000 });
+  for (const [name, end] of [['square', false], ['square', true], ['circle', false], ['circle', true]]) await at(name, end);
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await at('circle', true);
+  await at('triangle', true);
+  await at('square', true);
+  await page.close();
+}
+
+async function checkPage() {
   const page = await visit();
-  await page.waitForFunction(() => document.querySelector('.rail').style.transform.includes('scaleY(0)'));
-  await page.locator('.primary').click();
-  await page.waitForSelector('#navigation [aria-current][href="#projects"]');
-  await page.waitForFunction(() => document.querySelector('.rail').style.transform === 'scaleY(1)');
+  await page.locator('.actions .primary').click();
+  await page.waitForSelector('#navigation [aria-current][href="#ai"]');
   await page.locator('#navigation [href="#home"]').click();
-  await page.waitForFunction(() => scrollY < 2 && document.querySelector('.rail').style.transform === 'scaleY(0)');
+  await page.waitForFunction(() => scrollY < 2);
   await page.setViewportSize({ width: 360, height: 800 });
   await page.locator('.menu').click();
   await page.locator('#navigation [href="#about"]').click();
   await page.waitForURL('**/#about');
-  await page.waitForFunction(() => Math.abs(document.getElementById('about').getBoundingClientRect().top - 66) < 3);
+  await page.waitForFunction(() => Math.abs(document.getElementById('about').getBoundingClientRect().top - 80) < 8);
   await page.setViewportSize({ width: 1280, height: 800 });
-  await page.waitForFunction(() => document.querySelector('.portrait').style.transform.includes('translateY'));
   await page.emulateMedia({ reducedMotion: 'reduce' });
-  await page.waitForFunction(() => !document.querySelector('.portrait').style.transform);
+  await page.waitForFunction(() => !document.querySelector('#ai').style.clipPath);
   await layout(page);
   await audit(page);
   assert.equal(await page.locator('.email').getAttribute('href'), 'mailto:jhunbartm@gmail.com');
-  assert.equal(await page.locator('[download]').getAttribute('href'), 'res.pdf');
+  assert.equal(await page.locator('[download]').getAttribute('href'), 'Resume.pdf');
   await page.locator('.actions [href="#contact"]').click();
   await page.waitForSelector('#navigation [aria-current][href="#contact"]');
   const download = page.waitForEvent('download');
@@ -119,7 +176,7 @@ try {
   await page.locator('.menu').click();
   await page.locator('#navigation [href="#skills"]').click();
   assert(await page.locator('#navigation').isHidden());
-  for (const selector of ['.bento details', '#tools', '.jobs details:nth-of-type(2)', '#reporting', '#leads']) {
+  for (const selector of ['#tools', '.jobs details:nth-of-type(2)', '#reporting', '#leads']) {
     await page.locator(selector + ' summary').first().click();
     assert(await page.locator(selector).first().evaluate(el => el.open), selector);
   }
@@ -145,11 +202,15 @@ try {
   await audit(page);
   await layout(page);
   const fallback = await visit({ javaScriptEnabled: false, viewport: { width: 360, height: 800 } });
-  for (const selector of ['#navigation', 'h1', '.primary', '.preview', '.email']) {
+  for (const selector of ['#navigation', 'h1', '.portrait img', '.primary', '.preview', '.email']) {
     assert(await fallback.locator(selector).first().isVisible(), selector);
   }
+}
+
+try {
+  await Promise.all([checkGrid(), checkRun(), checkHeadline(), checkPage()]);
   assert.deepEqual(errors, []);
-  console.log('Passed layout, links, navigation, scroll, reduced motion, accessibility, previews and fallback checks.');
+  console.log('Passed layout, links, navigation, sample run, toolkit, reduced motion, accessibility, previews and fallback checks.');
 } finally {
   host.close();
   await browser.close();

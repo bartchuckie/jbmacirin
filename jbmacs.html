@@ -3,15 +3,18 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Jhun Bart Macirin | Data analyst, IT specialist and developer</title>
-  <meta name="description" content="Explore Jhun Bart Macirin’s work in lead automation, Shopify, web development, reporting and IT support.">
+  <title>Jhun Bart Macirin | AI automation, web apps and data</title>
+  <meta name="description" content="Jhun Bart Macirin builds automated workflows with AI steps, web apps and data reports. See sample runs, projects and experience.">
   <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
   <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16.png">
   <link rel="icon" type="image/svg+xml" sizes="any" href="assets/favicon.svg">
+  <script>document.documentElement.classList.add("js")</script>
+  <link rel="preload" href="assets/fonts/doto-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="assets/certificates.css">
   <script src="assets/vendor/anime.umd.min.js" defer></script>
-  <script src="assets/current.js" defer></script>
+  <script src="assets/portrait.js" defer></script>
+  <script src="assets/dots.js" defer></script>
   <script src="script.js" defer></script>
   <script src="assets/certificates/manifest.js" defer></script>
   <script src="assets/certificates.js" defer></script>
@@ -19,171 +22,177 @@
 <body id="top">
   <a class="skip" href="#home">Skip to content</a>
   <header class="mast">
-    <div class="wrap bar">
-      <a class="name" href="#top" aria-label="Jhun Bart Macirin home">
-        <img src="assets/jb-logo.svg" alt="" width="44" height="31"><span>.</span>
-      </a>
-      <button class="menu" type="button" aria-expanded="false" aria-controls="navigation" aria-label="Toggle navigation"><span></span><span></span></button>
-      <nav id="navigation" aria-label="Main">
-        <a href="#home" aria-current="location">Home</a>
-        <a href="#about">About</a>
-        <a href="#skills">Skills</a>
-        <a href="#experience">Experience</a>
-        <a href="#projects">Projects</a>
-        <a href="#contact">Contact</a>
-      </nav>
-      <a class="resume button" href="Resume.pdf" target="_blank" rel="noopener">Résumé <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
-    </div>
+    <a class="logo" href="#top" aria-label="Jhun Bart Macirin home"><img src="assets/jb-logo.svg" alt="" width="30" height="21"></a>
+    <nav id="navigation" aria-label="Main">
+      <a href="#home" aria-current="location">Home</a>
+      <a href="#ai">AI work</a>
+      <a href="#skills">Tools</a>
+      <a href="#projects">Projects</a>
+      <a href="#experience">Experience</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a class="resume" href="Resume.pdf" target="_blank" rel="noopener">Résumé</a>
+    <button class="menu" type="button" aria-expanded="false" aria-controls="navigation" aria-label="Menu"><span></span><span></span></button>
   </header>
   <main>
     <section id="home" class="hero" aria-labelledby="headline">
-      <div class="atmosphere" aria-hidden="true">
-        <canvas class="current distant"></canvas>
-        <div class="art">
-          <svg class="portrait" viewBox="0 0 570 710">
-            <defs>
-              <clipPath id="silhouette">
-                <path d="M291 1475Q280 1475 284 1465L288 1447Q277 1445 283 1429L291 1379 307 1294Q318 1244 354 1221Q400 1182 497 1152C517 1146 505 1126 538 1122L532 1055 528 1048Q505 1058 504 1044C491 1013 472 980 512 975L494 922 507 885 517 877 510 875 535 852 545 854 537 845 561 849 555 834 566 847 565 829 579 843 594 830 602 833 600 821 635 827 648 836 652 833 656 839 667 844 664 845 688 849 681 852 708 867 700 867 720 887 728 910 726 935 716 969C738 959 743 997 733 1018L730 1038Q729 1045 710 1042L687 1099Q678 1131 673 1161L695 1181Q765 1213 792 1244Q826 1286 814 1351L813 1420 808 1442 811 1461 805 1474 806 1491 804 1494 821 1590 841 1740 315 1740 300 1612Z"/>
-              </clipPath>
-              <linearGradient id="shade" x2=".12" y2="1">
-                <stop stop-color="#000" stop-opacity="0"/>
-                <stop offset=".53" stop-color="#000" stop-opacity=".03"/>
-                <stop offset=".85" stop-color="#060606" stop-opacity=".83"/>
-                <stop offset="1" stop-color="#060606"/>
-              </linearGradient>
-              <linearGradient id="rim">
-                <stop stop-color="#ff4300"/>
-                <stop offset=".22" stop-color="#ff4400" stop-opacity=".05"/>
-                <stop offset=".47" stop-color="#ff6800" stop-opacity="0"/>
-                <stop offset=".73" stop-color="#ff6300" stop-opacity=".09"/>
-                <stop offset=".99" stop-color="#ff5500" stop-opacity=".97"/>
-              </linearGradient>
-            </defs>
-            <g transform="translate(-269 -813)">
-              <g clip-path="url(#silhouette)">
-                <image href="pic1.jpg" width="1152" height="2048"/>
-                <rect x="275" y="810" width="551" height="720" fill="url(#rim)" style="mix-blend-mode:hard-light"/>
-                <rect x="275" y="810" width="575" height="720" fill="url(#shade)"/>
-              </g>
-            </g>
-          </svg>
-        </div>
-        <canvas class="current near"></canvas>
+      <div class="portrait">
+        <img src="assets/portrait-dots.webp" width="720" height="936" alt="Portrait of Jhun Bart Macirin drawn in white dots">
+        <canvas aria-hidden="true"></canvas>
+        <!-- <p class="hint" aria-hidden="true">Drag or tap the dots</p> -->
       </div>
       <div class="wrap hero-layout">
         <div class="hero-copy">
-          <p class="kicker">Hello, I’m</p>
-          <h1 id="headline"><span><span>Jhun Bart</span></span> <span><span>Macirin<b>.</b></span></span></h1>
-          <p class="roles">IT and Administrative Operations</p>
-          <p class="summary">I build web apps, automate workflows, and turn complex data into clear reports.</p>
+          <p class="ident">
+            <span class="marks" aria-hidden="true"><span><img src="assets/icons/claude.svg" alt="" width="20" height="20"></span><span><img src="assets/icons/n8n.svg" alt="" width="20" height="20"></span><span><img src="assets/icons/zapier.svg" alt="" width="20" height="20"></span></span>
+            <span>Jhun Bart Macirin, Davao City</span>
+          </p>
+          <h1 id="headline"><br> AI Administrative <br> operations</h1>
+          <p class="summary">I assist in operations, build web apps, automate workflows, and turn complex data into clear reports.</p>
           <div class="actions">
-            <a class="button primary" href="#projects">View Projects <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
-            <a class="button" href="#contact"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 9 7 9-7"/></svg> Contact Me</a>
+            <a class="button primary" href="#ai">See the AI work</a>
+            <a class="button" href="#contact">Contact me</a>
           </div>
         </div>
-        <div class="hero-base">
-          <a href="#about" class="scroll-hint"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v17m-7-7 7 7 7-7"/></svg> Scroll to explore</a>
-          <div class="social">
-            <a href="https://www.linkedin.com/in/jhun-bart-macirin/" aria-label="LinkedIn"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M4 2h16a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2m1 7v10h3V9zm1.5-4.8a1.8 1.8 0 1 0 .01 3.6 1.8 1.8 0 0 0-.01-3.6M10 9v10h3v-5.3c0-2.7 3.6-3 3.6 0V19h3v-6c0-4.8-5-5.1-6.6-2.75V9z"/></svg></a>
-            <a href="https://www.behance.net/jhunbart_macirin" aria-label="Behance"><img src="assets/icons/behance.svg" width="23" height="23" alt=""></a>
-            <a href="mailto:jhunbartm@gmail.com" aria-label="Email Jhun"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 9 7 9-7"/></svg></a>
+        <ul class="figures">
+          <li><a href="#automation"><strong data-count="3">3</strong> sample Zapier workflows, documented</a></li>
+          <li><a href="#certificates"><strong data-count="4">4</strong> AI certificates from IBM SkillsBuild</a></li>
+          <li><a href="#reporting"><strong data-count="60" data-suffix="+">60+</strong> futures markets analyzed</a></li>
+          <li><a href="#experience"><strong data-count="3">3</strong> years IT experience</a></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="sheet" id="ai" aria-labelledby="ai-heading">
+      <div class="wrap">
+        <div class="lead">
+          <h2 id="ai-heading">Where AI fits</h2>
+          <p>An AI step reads the message. Rules decide what happens next. A person approves the reply. Pick a message to see how a workflow like this runs.</p>
+        </div>
+        <div class="run" id="run">
+          <div class="messages" role="group" aria-label="Sample messages">
+            <button type="button" aria-pressed="true">Can you fix a leaking tap this Friday morning? I’m in Tagum.</button>
+            <button type="button" aria-pressed="false">Do you have the two-seater bench, and how much is delivery?</button>
+            <button type="button" aria-pressed="false">This is the second time. Please call me.</button>
           </div>
+          <div class="flow">
+            <svg class="wires" aria-hidden="true"></svg>
+            <ol>
+              <li class="node" data-node="form"><strong>Form</strong><p>New message received</p></li>
+              <li class="node" data-node="ai"><strong>AI step</strong><p>Service booking. Leaking tap, Friday morning, Tagum.</p></li>
+              <li class="node" data-node="check"><strong>Rule check</strong><p>Phone number is missing</p></li>
+              <li class="node" data-node="record"><strong>Tracker</strong><p>Row added, waiting for details</p></li>
+              <li class="node" data-node="draft"><strong>Draft reply</strong><p>“Thanks for your message. What number can we call on Friday?” Held for approval.</p></li>
+              <li class="node off" data-node="person"><strong>Person</strong><p>Not needed for this message</p></li>
+            </ol>
+          </div>
+          <div class="run-foot">
+            <button type="button" class="button" id="replay">Run again</button>
+            <!-- <p>Sample data. This plays back a fixed example and does not call a live model.</p> -->
+          </div>
+          <p class="sr" role="status"></p>
+        </div>
+        <div class="practices">
+          <article>
+            <h3>Building with coding agents</h3>
+            <div>
+              <p>I use Claude Code and Codex to build and change websites and web apps. I set the task, review the changes, and test the result before it goes live. I redesigned this portfolio with Claude Code.</p>
+              <p class="with">Claude Code, Codex, Git, GitHub</p>
+            </div>
+          </article>
+          <article>
+            <h3>AI steps inside automations</h3>
+            <div>
+              <p>I add a model to a workflow where someone would otherwise read and sort by hand. It can classify a message, summarize it or draft a reply. The steps around it stay predictable, so each one can be tested.</p>
+              <p class="with">Zapier, Make, n8n, OpenAI API</p>
+            </div>
+          </article>
+          <article>
+            <h3>AI for data work</h3>
+            <div>
+              <p>I use AI to help write Python and SQL, and to explore and check data. I verify the figures in MySQL and Excel before I report them.</p>
+              <p class="with">Python, pandas, MySQL, Claude, ChatGPT</p>
+            </div>
+          </article>
+        </div>
+        <div class="method">
+          <h2>Connect, run, check</h2>
+          <ol>
+            <li>
+              <div class="lane" aria-hidden="true"><svg class="shape circle" viewBox="0 0 64 64"><circle cx="32" cy="32" r="30"/></svg></div>
+              <h3>Connect</h3>
+              <p>I link the form, the tracker and the messages, and map each field to its place.</p>
+            </li>
+            <li>
+              <div class="lane" aria-hidden="true"><svg class="shape triangle" viewBox="0 0 64 64"><path d="M32 5 62 58H2Z"/></svg></div>
+              <h3>Run</h3>
+              <p>I send test submissions through the workflow, fix what fails, and run it again.</p>
+            </li>
+            <li>
+              <div class="lane" aria-hidden="true"><svg class="shape square" viewBox="0 0 64 64"><rect x="4" y="4" width="56" height="56" rx="6"/></svg></div>
+              <h3>Check</h3>
+              <p>I compare the result with what was submitted, then write down the procedure and troubleshooting notes.</p>
+            </li>
+          </ol>
         </div>
       </div>
     </section>
-    <section class="wrap chapter about" id="about">
-      <p class="kicker">01 / About me</p>
-      <h2 data-reveal>From infrastructure<br> to <em>insight.</em></h2>
-      <figure>
-        <div class="crop"><img loading="lazy" width="1365" height="2048" src="pic2.jpg" alt="Jhun Bart Macirin wearing a white barong"></div>
-        <figcaption aria-hidden="true">Jhun Bart</figcaption>
-      </figure>
-      <div class="story">
-        <p data-reveal>I’m Jhun, an analyst with a background in IT support, web development, and technical operations.</p>
-        <p data-reveal>I started out setting up computers and troubleshooting networks. As an IT specialist, I handle SQL and build custom web applications.</p>
-        <p data-reveal>Today I use Python and MySQL to investigate discrepancies in financial records. I also build tools for everyday operations, from automated lead follow-ups to a marketplace for orders and bookings.</p>
-        <div class="journey" aria-hidden="true">
-          <svg viewBox="0 0 300 24" preserveAspectRatio="none"><path d="M4 12H296" stroke="currentColor"/><circle cx="4" cy="12" r="3"/><circle cx="150" cy="12" r="3"/><circle cx="296" cy="12" r="3"/></svg>
-          <span>IT support</span><span>Admin operations</span><span>Analytics</span>
-        </div>
-      </div>
-    </section>
+
     <section class="wrap chapter" id="skills">
-      <div class="skill-scroll">
-        <div class="skill-stage">
-          <div class="skill-title">
-            <p class="kicker">02 / Skills</p>
-            <h2 data-reveal>Technical toolkit</h2>
-          </div>
-          <div class="mosaic" data-grid="1" aria-hidden="true">
-            <div class="focus"><img src="assets/icons/python.svg" alt="" width="58" height="58"></div>
-            <div class="partner"><img src="assets/icons/pandas.svg" alt="" width="58" height="58"></div>
-            <div><img src="assets/icons/cisco.svg" alt="" width="58" height="58"></div>
-            <div><img src="assets/icons/wireshark.svg" alt="" width="58" height="58"></div>
-            <div><img src="assets/icons/laravel.svg" alt="" width="58" height="58"></div>
-            <div><img src="assets/icons/html5.svg" alt="" width="58" height="58"></div>
-            <div><img src="assets/icons/mysql.svg" alt="" width="58" height="58"></div>
-            <div><img src="assets/icons/mariadb.svg" alt="" width="58" height="58"></div>
-            <div><img src="assets/icons/zapier.svg" alt="" width="58" height="58"></div>
-            <div><img src="assets/icons/make.svg" alt="" width="58" height="58"></div>
-            <div><img src="assets/icons/hubspot.svg" alt="" width="58" height="58"></div>
-            <div><img src="assets/icons/airtable.svg" alt="" width="58" height="58"></div>
-          </div>
-          <div class="bento">
-            <details>
-              <summary>
-                <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 20V4m0 16h18M7 16v-4m5 4V5m5 11V9"/></svg>
-                <strong>Data analytics</strong>
-                <span>Python · SQL · Excel · Power BI · Looker Studio</span>
-              </summary>
-              <p>I compare transactions, investigate account discrepancies, and report market activity.</p>
-            </details>
-            <details>
-              <summary>
-                <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M8 3h8v6H8zM2 16h8v5H2zm12 0h8v5h-8zM12 9v4m-6 3v-3h12v3"/></svg>
-                <strong>IT infrastructure</strong>
-                <span>Networking · Windows Server · Active Directory</span>
-              </summary>
-              <p>I configure domains, apply group policies, and troubleshoot client connections.</p>
-            </details>
-            <details>
-              <summary>
-                <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 7-5 5 5 5m12-10 5 5-5 5M14 3l-4 18"/></svg>
-                <strong>Web development</strong>
-                <span>HTML · CSS · JavaScript · PHP · Laravel · Vue.js</span>
-              </summary>
-              <p>I build full-stack applications with role-based access, bookings, and reporting.</p>
-            </details>
-            <details>
-              <summary>
-                <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 6a8 3 0 1 0 16 0 8 3 0 1 0-16 0v12a8 3 0 0 0 16 0V6M4 12a8 3 0 0 0 16 0"/></svg>
-                <strong>Databases</strong>
-                <span>MySQL · MariaDB</span>
-              </summary>
-              <p>I write queries for trade verification, maintain customer records, and teach hands-on SQL exercises.</p>
-            </details>
-            <details>
-              <summary>
-                <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M14 2 4 14h7l-1 8 10-12h-7z"/></svg>
-                <strong>Automation</strong>
-                <span>Zapier · Make · GoHighLevel</span>
-              </summary>
-              <p>I connect lead forms to follow-ups and test each step from submission to delivery.</p>
-            </details>
-            <details>
-              <summary>
-                <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3h7v7H3zm11 11h7v7h-7zM6 10v8h8m4-8V6h-5"/></svg>
-                <strong>Business systems</strong>
-                <span>CRM · System integrations</span>
-              </summary>
-              <p>I organize sales pipelines and validate contact records across business tools.</p>
-            </details>
-          </div>
+      <div class="tool-track">
+      <div class="tool-stage">
+      <div class="lead">
+        <h2>The tools behind it</h2>
+        <p>Grouped by the job they do. The full list is below.</p>
+      </div>
+      <div class="toolkit">
+        <div class="groups">
+          <ul>
+            <li><button type="button" aria-pressed="true"><strong>AI</strong><span>Claude, ChatGPT, Gemini and Copilot for coding, drafting and checking</span></button></li>
+            <li><button type="button" aria-pressed="false"><strong>Automation</strong><span>Zapier, Make, n8n and CRM pipelines, from form to follow-up</span></button></li>
+            <li><button type="button" aria-pressed="false"><strong>Web development</strong><span>Laravel, Vue.js, PHP and MySQL, with roles, bookings and reports</span></button></li>
+            <li><button type="button" aria-pressed="false"><strong>Data and IT</strong><span>Python, SQL, Looker Studio, Windows Server and networks</span></button></li>
+          </ul>
         </div>
+        <div class="mosaic" data-grid="1" aria-hidden="true">
+            <div class="tile on" data-group="0" style="--i:0"><img src="assets/icons/claude.svg" alt="" width="48" height="48"><span>Claude</span></div>
+            <div class="tile on" data-group="0" style="--i:1"><img src="assets/icons/openai.svg" alt="" width="48" height="48"><span>OpenAI</span></div>
+            <div class="tile on" data-group="0" style="--i:2"><img src="assets/icons/googlegemini.svg" alt="" width="48" height="48"><span>Gemini</span></div>
+            <div class="tile on" data-group="0" style="--i:3"><img src="assets/icons/githubcopilot.svg" alt="" width="48" height="48"><span>Copilot</span></div>
+            <div class="tile" data-group="1" style="--i:0"><img src="assets/icons/zapier.svg" alt="" width="48" height="48"><span>Zapier</span></div>
+            <div class="tile" data-group="1" style="--i:1"><img src="assets/icons/make.svg" alt="" width="48" height="48"><span>Make</span></div>
+            <div class="tile" data-group="1" style="--i:2"><img src="assets/icons/n8n.svg" alt="" width="48" height="48"><span>n8n</span></div>
+            <div class="tile" data-group="1" style="--i:3"><img src="assets/icons/hubspot.svg" alt="" width="48" height="48"><span>HubSpot</span></div>
+            <div class="tile" data-group="2" style="--i:0"><img src="assets/icons/laravel.svg" alt="" width="48" height="48"><span>Laravel</span></div>
+            <div class="tile" data-group="2" style="--i:1"><img src="assets/icons/php.svg" alt="" width="48" height="48"><span>PHP</span></div>
+            <div class="tile" data-group="2" style="--i:2"><img src="assets/icons/mysql.svg" alt="" width="48" height="48"><span>MySQL</span></div>
+            <div class="tile" data-group="2" style="--i:3"><img src="assets/icons/github.svg" alt="" width="48" height="48"><span>GitHub</span></div>
+            <div class="tile" data-group="3" style="--i:0"><img src="assets/icons/python.svg" alt="" width="48" height="48"><span>Python</span></div>
+            <div class="tile" data-group="3" style="--i:1"><img src="assets/icons/pandas.svg" alt="" width="48" height="48"><span>pandas</span></div>
+            <div class="tile" data-group="3" style="--i:2"><img src="assets/icons/looker.svg" alt="" width="48" height="48"><span>Looker</span></div>
+            <div class="tile" data-group="3" style="--i:3"><img src="assets/icons/wireshark.svg" alt="" width="48" height="48"><span>Wireshark</span></div>
+        </div>
+      </div>
+      </div>
       </div>
       <details id="tools">
         <summary>Full tool directory</summary>
         <div class="directory">
+          <details open>
+            <summary>AI tools</summary>
+            <ul class="tool-list">
+              <li><img src="assets/icons/claude.svg" width="24" height="24" alt="" aria-hidden="true" loading="lazy"><span>Claude Code<small>Coding agent</small></span></li>
+              <li><b aria-hidden="true">Co</b><span>Codex<small>Coding agent</small></span></li>
+              <li><img src="assets/icons/claude.svg" width="24" height="24" alt="" aria-hidden="true" loading="lazy"><span>Claude<small>Writing</small></span></li>
+              <li><img src="assets/icons/openai.svg" width="24" height="24" alt="" aria-hidden="true" loading="lazy"><span>ChatGPT and OpenAI API<small>Assistant and API</small></span></li>
+              <li><img src="assets/icons/n8n.svg" width="24" height="24" alt="" aria-hidden="true" loading="lazy"><span>n8n<small>Workflow builder</small></span></li>
+              <li><img src="assets/icons/googlegemini.svg" width="24" height="24" alt="" aria-hidden="true" loading="lazy"><span>Gemini<small>Assistant</small></span></li>
+              <li><img src="assets/icons/githubcopilot.svg" width="24" height="24" alt="" aria-hidden="true" loading="lazy"><span>Copilot<small>Assistant</small></span></li>
+              <li><b aria-hidden="true">OA</b><span>OpenArt<small>Image creation</small></span></li>
+            </ul>
+            <a class="link" href="#ai">See how I use them</a>
+          </details>
           <details>
             <summary>Lead management and automation</summary>
             <ul class="tool-list">
@@ -276,14 +285,6 @@
             </ul>
             <a class="link" href="#lab">See the network labs</a>
           </details>
-          <details>
-            <summary>AI tools</summary>
-            <ul class="tool-list">
-              <li><b aria-hidden="true">Co</b><span>Codex<small>Coding</small></span></li>
-              <li><img src="assets/icons/claude.svg" width="24" height="24" alt="" aria-hidden="true" loading="lazy"><span>Claude<small>Writing</small></span></li>
-              <li><b aria-hidden="true">OA</b><span>OpenArt<small>Image creation</small></span></li>
-            </ul>
-          </details>
         </div>
         <h3>Additional skills</h3>
         <ul class="skills">
@@ -303,14 +304,89 @@
       </details>
     </section>
 
-    <section class="wrap chapter split" id="experience">
-      <div>
-        <p class="kicker">03 / Career</p>
-        <h2 data-reveal>Experience</h2>
-        <a class="link down" href="#education">See education</a>
+    <section id="projects" class="wrap chapter">
+      <div class="lead">
+        <h2 id="work">Selected work</h2>
+        <p>Automation first, then the web app, storefront, reporting and lab work.</p>
       </div>
+      <div id="operations">
+        <article class="feature" id="automation">
+          <a class="preview" href="zapier_portfolio_html/images/proj%202.2.png" aria-label="Enlarge Zapier workflow screenshot">
+            <img loading="lazy" width="1192" height="852" src="zapier_portfolio_html/images/proj%202.2.png" alt="Trello card action in Zapier with title and description fields from Google Forms">
+            <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg>
+          </a>
+          <div>
+            <h3>Zapier workflows</h3>
+            <p>I built three sample workflows that start with Google Forms. Each includes setup screenshots, a testing procedure, and troubleshooting notes.</p>
+            <ul class="samples">
+              <li><a href="zapier_portfolio_html/index.html#client-inquiry" data-shot="zapier_portfolio_html/images/proj%201.3.png" data-alt="Zapier maps a Google Sheets row to a personalized Gmail inquiry confirmation">Client inquiry <span>Form to Sheets, with two Gmail messages</span></a></li>
+              <li><a href="zapier_portfolio_html/index.html#task-request" data-shot="zapier_portfolio_html/images/proj%202.2.png" data-alt="Trello card action in Zapier with title and description fields from Google Forms">Task request <span>Form to Sheets, Trello and Gmail</span></a></li>
+              <li><a href="zapier_portfolio_html/index.html#client-onboarding" data-shot="zapier_portfolio_html/images/Proj%203.1.png" data-alt="Welcome email template with client and company fields after the Drive folder step">Client onboarding <span>Form to Sheets, Drive and two emails</span></a></li>
+            </ul>
+            <a class="link" href="zapier_portfolio_html/index.html">View automation portfolio</a>
+          </div>
+        </article>
+        <div class="more">
+        <details id="leads">
+          <summary>GoHighLevel lead follow-up</summary>
+          <p>I connected a lead form to GoHighLevel through Zapier. I organized contacts and opportunities by pipeline stage so the team could see who needed a follow-up.</p>
+          <p>I ran test submissions and checked each step, from the trigger to the outgoing text. I used Google Sheets to cross-check lead records.</p>
+          <figure class="workflow">
+            <figcaption>How I tested the workflow</figcaption>
+            <ol>
+              <li><strong>Lead form</strong>Submit a test lead with known contact details.</li>
+              <li><strong>Zapier trigger</strong>Check that the submission starts the workflow.</li>
+              <li><strong>GoHighLevel pipeline</strong>Match the updated contact and stage to the test lead.</li>
+              <li><strong>SMS follow-up</strong>Verify the recipient and message sequence.</li>
+            </ol>
+          </figure>
+        </details>
+        <details id="shopify">
+          <summary>Shopify storefront</summary>
+          <p>I built a storefront for an e-commerce startup. I set up the theme, organized products into collections and built navigation for desktop and mobile shoppers.</p>
+          <div class="checks">
+            <h4>Before launch</h4>
+            <ul>
+              <li>I checked product pages, images and collection links on the storefront.</li>
+              <li>I configured shipping rules and payment options, then tested the checkout flow.</li>
+              <li>I followed test orders into the store’s order management workflow.</li>
+            </ul>
+          </div>
+        </details>
+        </div>
+      </div>
+      <div id="systems">
+        <article class="feature flip" id="buildskill">
+          <a class="preview" href="assets/buildskill.jpg" aria-label="Enlarge BuildSkill screenshot">
+            <img loading="lazy" width="1280" height="810" src="assets/buildskill.jpg" alt="BuildSkill marketplace with separate links to shop for products and book a service">
+            <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg>
+          </a>
+          <div>
+            <h3>BuildSkill</h3>
+            <p>I built a marketplace for local products and services with Laravel, Vue.js and MySQL. Staff can manage orders and bookings, control access by role, send SMS notifications and review transaction reports.</p>
+            <p>I used multiple linear regression to forecast demand from past transactions. I evaluated prediction errors, tested the application and validated database records before deploying to Laravel Cloud.</p>
+            <a class="link out" href="https://buildskill.laravel.cloud">View BuildSkill</a>
+          </div>
+        </article>
+        <div class="more">
+        <details id="reporting">
+          <summary>Data analytics &amp; business intelligence</summary>
+          <p>At Plusplus Capital Management, I analyze data across 60+ futures markets. When totals differ, I use MySQL to verify trades against broker records and reconcile accounts.</p>
+          <p>I use Python and pandas to investigate account allocations and Excel to validate the figures. I build Looker Studio dashboards to report trading activity.</p>
+          <a class="link out" href="https://drive.google.com/drive/folders/1vt_KIwE7l1Yur18zU609O7WfzPNFHXPP?usp=sharing"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3v18h18M8 16v-4m5 4V6m5 10V9"/></svg>Browse data analysis projects</a>
+        </details>
+        <details id="lab">
+          <summary>Windows Server &amp; network labs</summary>
+          <p>I configured Active Directory Domain Services, DNS, and domain-joined Windows clients. I used Group Policy Objects to manage desktop settings and security policies, ran network diagnostics, and troubleshot client workstations remotely.</p>
+        </details>
+        </div>
+        <a class="link out" href="https://www.behance.net/jhunbart_macirin">Creative work on Behance</a>
+      </div>
+    </section>
+
+    <section class="wrap chapter split" id="experience">
+      <h2>Experience</h2>
       <div class="jobs">
-        <div class="rail" aria-hidden="true"></div>
         <details open>
           <summary>
             <small>Aug 2026 to present</small>
@@ -371,10 +447,7 @@
       </div>
     </section>
     <section class="wrap chapter split" id="education">
-      <div>
-        <h2>Education</h2>
-        <a class="link out" href="https://drive.google.com/drive/folders/12vrn2p85niX-ugiO-6Dh1Ma4HyKFlFrW?usp=drive_link"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="9" r="7"/><path d="m8 15-1 7 5-3 5 3-1-7M9 9l2 2 4-4"/></svg>Browse certificates</a>
-      </div>
+      <h2>Education</h2>
       <div class="degrees">
         <div><span aria-hidden="true">UM</span><div><strong>Master in Information Technology</strong><p>University of Mindanao · 2024 to present</p></div></div>
         <div><span aria-hidden="true">DNSC</span><div><strong>Bachelor of Science in Information Technology</strong><p>Davao del Norte State College · 2019 to 2023</p></div></div>
@@ -395,81 +468,13 @@
       <div class="cert-window"><div class="cert-track"></div></div>
       <span class="cert-status" role="status"></span>
     </section>
-    <section id="projects" class="wrap chapter">
-      <p class="kicker">04 / Projects</p>
-      <h2 id="work" data-reveal>Selected work</h2>
-      <div id="systems">
-        <article class="feature" id="buildskill">
-          <div>
-            <p class="kicker">Web application</p>
-            <h3>BuildSkill</h3>
-            <div class="tags"><span>Laravel</span><span>Vue.js</span><span>MySQL</span></div>
-            <p>I built a marketplace for local products and services with Laravel, Vue.js and MySQL. Staff can manage orders and bookings, control access by role, send SMS notifications and review transaction reports.</p>
-            <p>I used multiple linear regression to forecast demand from past transactions. I evaluated prediction errors, tested the application and validated database records before deploying to Laravel Cloud.</p>
-            <a class="link out" href="https://buildskill.laravel.cloud">View BuildSkill</a>
-          </div>
-          <a class="preview" href="assets/buildskill.jpg" aria-label="Enlarge BuildSkill screenshot">
-            <span><img loading="lazy" width="1280" height="810" src="assets/buildskill.jpg" alt="BuildSkill marketplace with separate links to shop for products and book a service"></span>
-            <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg>
-          </a>
-        </article>
-        <details id="reporting">
-          <summary>Data analytics &amp; business intelligence</summary>
-          <p>At Plusplus Capital Management, I analyze data across 60+ futures markets. When totals differ, I use MySQL to verify trades against broker records and reconcile accounts.</p>
-          <p>I use Python and pandas to investigate account allocations and Excel to validate the figures. I build Looker Studio dashboards to report trading activity.</p>
-          <a class="link out" href="https://drive.google.com/drive/folders/1vt_KIwE7l1Yur18zU609O7WfzPNFHXPP?usp=sharing"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3v18h18M8 16v-4m5 4V6m5 10V9"/></svg>Browse data analysis projects</a>
-        </details>
-        <details id="lab">
-          <summary>Windows Server &amp; network labs</summary>
-          <p>I configured Active Directory Domain Services, DNS, and domain-joined Windows clients. I used Group Policy Objects to manage desktop settings and security policies, ran network diagnostics, and troubleshot client workstations remotely.</p>
-        </details>
-      </div>
-      <div id="operations">
-        <article class="feature" id="automation">
-          <div>
-            <p class="kicker">Virtual assistance</p>
-            <h3>Zapier workflows</h3>
-            <div class="tags"><span>Zapier</span><span>Google Sheets</span><span>Trello</span><span>Gmail</span></div>
-            <p>I built three sample workflows that start with Google Forms. Each includes setup screenshots, a testing procedure, and troubleshooting notes.</p>
-            <div class="samples">
-              <a class="link" href="zapier_portfolio_html/index.html#client-inquiry">Client inquiry automation</a>
-              <a class="link" href="zapier_portfolio_html/index.html#task-request">Task request automation</a>
-              <a class="link" href="zapier_portfolio_html/index.html#client-onboarding">Client onboarding automation</a>
-            </div>
-            <a class="link out" href="zapier_portfolio_html/index.html">View automation portfolio</a>
-          </div>
-          <a class="preview" href="zapier_portfolio_html/images/proj%202.2.png" aria-label="Enlarge Zapier workflows screenshot">
-            <span><img loading="lazy" width="1192" height="852" src="zapier_portfolio_html/images/proj%202.2.png" alt="Trello card action in Zapier with title and description fields from Google Forms"></span>
-            <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg>
-          </a>
-        </article>
-        <details id="leads">
-          <summary>GoHighLevel lead follow-up</summary>
-          <p>I connected a lead form to GoHighLevel through Zapier. I organized contacts and opportunities by pipeline stage so the team could see who needed a follow-up.</p>
-          <p>I ran test submissions and checked each step, from the trigger to the outgoing text. I used Google Sheets to cross-check lead records.</p>
-          <figure class="workflow">
-            <figcaption>How I tested the workflow</figcaption>
-            <ol>
-              <li><strong>Lead form</strong>Submit a test lead with known contact details.</li>
-              <li><strong>Zapier trigger</strong>Check that the submission starts the workflow.</li>
-              <li><strong>GoHighLevel pipeline</strong>Match the updated contact and stage to the test lead.</li>
-              <li><strong>SMS follow-up</strong>Verify the recipient and message sequence.</li>
-            </ol>
-          </figure>
-        </details>
-        <details id="shopify">
-          <summary>Shopify storefront</summary>
-          <p>I built a storefront for an e-commerce startup. I set up the theme, organized products into collections and built navigation for desktop and mobile shoppers.</p>
-          <div class="checks">
-            <h4>Before launch</h4>
-            <ul>
-              <li>I checked product pages, images and collection links on the storefront.</li>
-              <li>I configured shipping rules and payment options, then tested the checkout flow.</li>
-              <li>I followed test orders into the store’s order management workflow.</li>
-            </ul>
-          </div>
-        </details>
-        <a class="link out" href="https://www.behance.net/jhunbart_macirin">Creative work on Behance</a>
+    <section class="wrap chapter about" id="about">
+      <figure><img loading="lazy" width="1365" height="2048" src="pic2.jpg" alt="Jhun Bart Macirin wearing a white barong"></figure>
+      <div class="story">
+        <h2>From IT support to automation</h2>
+        <p>I’m Jhun, an analyst with a background in IT support, web development, and technical operations.</p>
+        <p>I started out setting up computers and troubleshooting networks. As an IT specialist, I handle SQL and build custom web applications.</p>
+        <p>Today I use Python and MySQL to investigate discrepancies in financial records. I also build tools for everyday operations, from automated lead follow-ups to a marketplace for orders and bookings.</p>
       </div>
     </section>
   </main>
@@ -502,26 +507,25 @@
         <button type="button" data-zoom="1" aria-label="Zoom in">+</button>
       </div>
       <a class="link out cert-original" hidden>Open original</a>
-    </div>
-  </dialog>
+    </div></dialog>
 
-  <footer id="contact">
-    <canvas class="current outro" aria-hidden="true"></canvas>
+  <footer id="contact" class="sheet">
     <div class="wrap">
-      <p class="kicker">05 / Contact</p>
-      <h2 data-reveal>Let’s build something<br><em>meaningful.</em></h2>
-      <a class="email link out" href="mailto:jhunbartm@gmail.com">jhunbartm@gmail.com</a>
-      <div class="social">
+      <h2>Let’s build something
+meaningful.</h2>
+      <p class="summary">Send me the steps. I’ll tell you which ones can be automated and where a person should stay involved.</p>
+      <a class="button primary email" href="mailto:jhunbartm@gmail.com">jhunbartm@gmail.com</a>
+      <div class="closing">
+        <div class="social">
             <a href="https://www.linkedin.com/in/jhun-bart-macirin/" aria-label="LinkedIn"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M4 2h16a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2m1 7v10h3V9zm1.5-4.8a1.8 1.8 0 1 0 .01 3.6 1.8 1.8 0 0 0-.01-3.6M10 9v10h3v-5.3c0-2.7 3.6-3 3.6 0V19h3v-6c0-4.8-5-5.1-6.6-2.75V9z"/></svg></a>
             <a href="https://www.behance.net/jhunbart_macirin" aria-label="Behance"><img src="assets/icons/behance.svg" width="23" height="23" alt=""></a>
             <a href="mailto:jhunbartm@gmail.com" aria-label="Email Jhun"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 9 7 9-7"/></svg></a>
           </div>
-      <div class="footlinks">
-        <a class="link out" href="https://www.linkedin.com/in/jhun-bart-macirin/"><b aria-hidden="true">in</b>LinkedIn</a>
-        <a class="link out" href="https://www.linkedin.com/in/jhun-bart-macirin-0b1220/">Alternate LinkedIn link</a>
-        <a class="link out" href="https://drive.google.com/drive/folders/12vrn2p85niX-ugiO-6Dh1Ma4HyKFlFrW?usp=sharing">Certificates</a>
-        <a class="link down" href="Resume.pdf" download="Jhun-Bart-Macirin-Resume.pdf">Download résumé</a>
-        <a class="link up" href="#top">Back to top</a>
+        <div class="footlinks">
+          <a class="link out" href="https://drive.google.com/drive/folders/12vrn2p85niX-ugiO-6Dh1Ma4HyKFlFrW?usp=sharing">Certificates</a>
+          <a class="link down" href="Resume.pdf" download="Jhun-Bart-Macirin-Resume.pdf">Download résumé</a>
+          <a class="link up" href="#top">Back to top</a>
+        </div>
       </div>
     </div>
   </footer>
